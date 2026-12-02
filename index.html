@@ -278,14 +278,7 @@ tr.score-est td{background:#E6F5EC;font-weight:700;color:#107e3e;border-top:2px 
       <button onclick="void(0)" style="background:none;border:1.5px solid #C0C3C7;border-radius:5px;padding:4px 6px;cursor:pointer;display:flex;align-items:center;color:#444;line-height:1" onmouseenter="document.getElementById('_clTip').style.display='block'" onmouseleave="document.getElementById('_clTip').style.display='none'" title="Change Log">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
       </button>
-      <div id="_clTip" style="display:none;position:absolute;top:calc(100% + 6px);right:0;min-width:340px;background:#00144A;color:#fff;font-size:12px;font-weight:400;line-height:1.5;padding:10px 14px;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:9999;white-space:normal;pointer-events:none">
-        <div style="font-weight:700;margin-bottom:4px;color:#4CB1FF">Change Log</div>
-        <div style="margin-bottom:4px"><span style="color:#4CB1FF;font-weight:600">02 Dec 2026:</span> Data refreshed from _Performance Goal.1125h.xlsx (532 rows, 68 closed accounts); Topic 5 SP cards/table/score overhauled; filter bar updated (Max/Advanced Success Plan)<br>&nbsp;&nbsp;• Removed the duplicated Leads card, retaining it only under Topic 4.<br>&nbsp;&nbsp;• Premium-to-Base AI shift from Q4 onwards.</div>
-        <div style="padding:4px 8px"><span style="color:#4CB1FF;font-weight:600">23 Sep 2026:</span> Data refreshed from Performance Goal.0923 (latest, 503 rows, 57 closed accounts)</div>
-        <div style="padding:4px 8px"><span style="color:#4CB1FF;font-weight:600">04 Sep 2026:</span> Success Plan KPIs added to Topic 5<br>Has Success Plan, Max/Advanced SP and SP Service Planning filters added<br>Other APAC MU category added for regional EAs</div>
-        <div style="margin-bottom:4px"><span style="color:#4CB1FF;font-weight:600">30 Jul 2026:</span> Added a glossary of abbreviations and data source information to the FAQ. A new icon has also been added for submitting questions and suggestions.</div>
-        <div><span style="color:#4CB1FF;font-weight:600">24 Jul 2026:</span> No Confirmed Path – Excludes accounts with a confirmed Churn and other non-actionable accounts.</div>
-      </div>
+      <div id="_clTip" style="display: none; position: absolute; top: calc(100% + 6px); right: 0px; min-width: 340px; background: rgb(0, 20, 74); color: rgb(255, 255, 255); font-size: 12px; font-weight: 400; line-height: 1.5; padding: 10px 14px; border-radius: 6px; box-shadow: rgba(0, 0, 0, 0.25) 0px 4px 16px; z-index: 9999; white-space: normal; pointer-events: none;"><div style="font-weight:700;margin-bottom:4px;color:#4CB1FF">Change Log</div><div style="margin-bottom:4px padding:4px 8px"><span style="color:#4CB1FF;font-weight:600">3 Dec 2026:</span> Added missing Strategic Churn</div><div style=" padding:4px 8px"><span style="color:#4CB1FF;font-weight:600">25 Nov 2026:</span> * For Net New Success Plan Signed KPI -- incorporated both start date and transition date beyond 2026</div></div>
     </div>
   </div>
 </div>
@@ -390,7 +383,7 @@ tr.score-est td{background:#E6F5EC;font-weight:700;color:#107e3e;border-top:2px 
 
 <div class="main">
   <div class="bnr hi" id="bnr">
-    <span id="bnrTxt">Filters: EA: 1</span>
+    <span id="bnrTxt">Filters: MU: South East Asia</span>
     <button class="bnrx" onclick="hideBnr()">✖</button>
   </div>
 
@@ -4223,7 +4216,7 @@ async function _ghCommit(){
 
 
 <!-- ═══════════════ ADMIN PANEL MODAL ═══════════════ -->
-<div id="_adminPanel" style="display:none;position:fixed;inset:0;background:rgba(0,20,74,.6);z-index:99999;align-items:center;justify-content:center;padding:16px">
+<div id="_adminPanel" style="display: none; position: fixed; inset: 0px; background: rgba(0, 20, 74, 0.6); z-index: 99999; align-items: center; justify-content: center; padding: 16px;">
   <div style="background:#fff;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,.3);width:min(640px,98vw);max-height:90vh;overflow-y:auto;font-family:'72 Brand',Arial,sans-serif">
     <!-- Header -->
     <div style="background:#00144A;color:#fff;padding:16px 20px;border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1">
@@ -4252,7 +4245,31 @@ async function _ghCommit(){
 
       <!-- Existing Entries -->
       <div style="font-size:13px;font-weight:700;color:#00144A;margin-bottom:10px">Existing Entries</div>
-      <div id="_clEntriesList" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div id="_clEntriesList" style="display:flex;flex-direction:column;gap:8px">
+    <div style="border:1.5px solid #E1E2E6;border-radius:8px;padding:12px 14px;background:#FAFAFA;margin-bottom:4px">
+      <div style="display:flex;align-items:flex-start;gap:10px">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <input type="date" id="_clDate_0" value="2026-12-03" style="padding:5px 8px;border:1.5px solid #ccc;border-radius:5px;font-size:12px" oninput="document.getElementById('_clDateLbl_0').textContent=_clFmtDate(this.value)">
+            <span id="_clDateLbl_0" style="font-weight:700;color:#4CB1FF;font-size:12px">3 Dec 2026</span>
+          </div>
+          <textarea id="_clText_0" rows="3" style="width:100%;box-sizing:border-box;padding:7px 9px;border:1.5px solid #ccc;border-radius:5px;font-size:12px;resize:vertical;font-family:inherit">Added missing Strategic Churn</textarea>
+        </div>
+        <button onclick="_clDeleteEntry(0)" title="Delete" style="padding:5px 8px;background:#FFF0F0;border:1.5px solid #FFCDD2;border-radius:5px;color:#BB0000;cursor:pointer;font-size:14px;flex-shrink:0">✕</button>
+      </div>
+    </div>
+    <div style="border:1.5px solid #E1E2E6;border-radius:8px;padding:12px 14px;background:#FAFAFA;margin-bottom:4px">
+      <div style="display:flex;align-items:flex-start;gap:10px">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <input type="date" id="_clDate_1" value="2026-11-25" style="padding:5px 8px;border:1.5px solid #ccc;border-radius:5px;font-size:12px" oninput="document.getElementById('_clDateLbl_1').textContent=_clFmtDate(this.value)">
+            <span id="_clDateLbl_1" style="font-weight:700;color:#4CB1FF;font-size:12px">25 Nov 2026</span>
+          </div>
+          <textarea id="_clText_1" rows="3" style="width:100%;box-sizing:border-box;padding:7px 9px;border:1.5px solid #ccc;border-radius:5px;font-size:12px;resize:vertical;font-family:inherit">* For Net New Success Plan Signed KPI -- incorporated both start date and transition date beyond 2026</textarea>
+        </div>
+        <button onclick="_clDeleteEntry(1)" title="Delete" style="padding:5px 8px;background:#FFF0F0;border:1.5px solid #FFCDD2;border-radius:5px;color:#BB0000;cursor:pointer;font-size:14px;flex-shrink:0">✕</button>
+      </div>
+    </div></div>
     </div>
 
     <!-- Footer -->
